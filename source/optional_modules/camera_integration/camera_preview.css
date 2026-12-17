@@ -151,3 +151,19 @@ button.camera-tab-button:last-child {
 /* Side layout columns: 1 tile -> 1, 2-4 tiles -> 2, 5-6 tiles -> 3 */
 .camera-side .iframe-grid:has(.iframe-tile:nth-child(3)) { grid-template-columns: repeat(2, 1fr); }
 .camera-side .iframe-grid:has(.iframe-tile:nth-child(5)) { grid-template-columns: repeat(3, 1fr); }
+
+/* The global style pins the button label to the bottom of the group with position: absolute, 
+  which overlaps the buttons once the group is stacked. Put the label back under the buttons instead. */
+.camera-preview-layout .camera-zoom.button-group .volume-stepper {
+  margin-top: 0;
+}
+.camera-preview-layout .camera-zoom.button-group .button-label {
+  position: static;
+}
+
+/* Side layout: stack a control set's controls (e.g. the document camera controls) in one
+   column. Preset sets are a single radio container, so they are unaffected. */
+.camera-side > .secondary-control-group .controls-wrapper {
+  flex-direction: column;
+  align-items: flex-start;
+}
